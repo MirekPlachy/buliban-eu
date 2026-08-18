@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buliban — přesměrování na buliban.cz</title>
+
+    <!-- Kanonická adresa je .cz. Tohle je jen rozcestník, indexovat se nemá. -->
+    <link rel="canonical" href="https://buliban.cz/" />
+    <meta name="robots" content="noindex" />
+
+    <!-- Pojistka pro prohlížeč bez JavaScriptu. JS níž je rychlejší
+         a navíc zachová cestu, na kterou návštěvník původně mířil. -->
+    <meta http-equiv="refresh" content="0; url=https://buliban.cz/" />
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #0b0705;
+        color: #e7ded5;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        text-align: center;
+        padding: 2rem;
+      }
+      a {
+        color: #ffb347;
+      }
+    </style>
+  </head>
+
+  <body>
+    <p>
+      Buliban se přestěhoval na
+      <a href="https://buliban.cz/">buliban.cz</a>. Za okamžik vás tam pustíme.
+    </p>
+
+    <script>
+      // Cesta i kotva se přenášejí, ať odkaz na konkrétní kapitolu
+      // neskončí na úvodní stránce. `replace` nenechá v historii
+      // prohlížeče mezikrok, takže tlačítko Zpět funguje normálně.
+      location.replace(
+        'https://buliban.cz' + location.pathname + location.search + location.hash,
+      );
+    </script>
+  </body>
+</html>
